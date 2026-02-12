@@ -398,7 +398,10 @@ def show_combined_analysis(user_id):
             show_emotion_chart(visual_result['emotions'])
     
     elif visual_method != "Skip visual analysis" and visual_result:
-        if not visual_result.get('face_detected'):
+        # Surface explicit errors (missing deps, permissions) preferentially
+        if visual_result.get('error'):
+            st.error(f"Visual analysis error: {visual_result.get('error')}")
+        elif not visual_result.get('face_detected'):
             st.warning("No face detected in the image. Please try again with a clearer photo.")
         else:
             st.error(f"Analysis failed: {visual_result.get('error', 'Unknown error')}")
@@ -551,7 +554,9 @@ def analyze_and_save_visual(user_id, image_file):
                 st.write(f"**Analysis Confidence:** {result.get('confidence', 0)*100:.0f}%")
         
         else:
-            if not result.get('face_detected'):
+            if result.get('error'):
+                st.error(f"Visual analysis error: {result.get('error')}")
+            elif not result.get('face_detected'):
                 st.error("❌ No face detected. Please ensure your face is clearly visible.")
             else:
                 st.error(f"Analysis failed: {result.get('error', 'Unknown error')}")

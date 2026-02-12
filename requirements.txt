@@ -1,0 +1,11 @@
+streamlit>=1.20
+pandas
+plotly
+numpy
+Pillow
+textblob
+vaderSentiment
+nltk
+bcrypt
+opencv-python-headless
+deepface
